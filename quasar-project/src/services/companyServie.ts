@@ -1,5 +1,6 @@
 import { Company } from "@/application/models/Company";
 import { Person } from "@/application/models/Person";
+import { apiFetch } from "./apiFetch";
 export async function getallcompanies() {
   const result = await fetch("/api/Company/all");
   if (!result.ok) {
@@ -24,7 +25,7 @@ export async function addCompanyDB(company: Omit<Company, "id" | "employees">): 
   return data.company;
 }
 export async function getCompanyById(id: string) {
-  const result = await fetch("/api/Company/{$id}");
+  const result = await apiFetch(`/api/Company/${encodeURIComponent(id)}`);
   if (!result.ok) {
     throw new Error("Companies couldnt loaded");
   }
@@ -32,7 +33,7 @@ export async function getCompanyById(id: string) {
   return data.companies;
 }
 export async function getcompanyPerPerson():Promise<Company[]>{
-const result=await fetch("/api/Company/PersonPerCompany");
+const result=await apiFetch("/api/Company/PersonPerCompany");
   if (!result.ok) {
     throw new Error("Companies couldnt loaded");
   }
@@ -40,7 +41,7 @@ const result=await fetch("/api/Company/PersonPerCompany");
   return data.companies;
 }
 export async function deletecompanyDB(company:Company){
-  const result = await fetch(
+  const result = await apiFetch(
     `/api/Company/delete/${encodeURIComponent(company.id)}`,
     { method: "POST" },
   );
@@ -51,7 +52,7 @@ export async function deletecompanyDB(company:Company){
 }
 export async function updateCompanyDB(company:Company){
 
-  const result=await fetch(  `/api/Company/update/${encodeURIComponent(company.id)}`,
+  const result=await apiFetch(  `/api/Company/update/${encodeURIComponent(company.id)}`,
     { method: "POST",
       headers:{ "Content-Type": "application/json"},
       body:JSON.stringify(company),

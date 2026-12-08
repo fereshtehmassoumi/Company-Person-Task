@@ -1,7 +1,8 @@
 ﻿import type { Task } from "@/application/models/Task";
+import { apiFetch } from "./apiFetch";
 
 async function requestTaskApi(path: string, options?: RequestInit) {
-  const result = await fetch(`/api/Task/${path}`, options);
+  const result = await apiFetch(`/api/Task/${path}`, options);
   if (!result.ok) {
     const data = await result.json().catch(() => null);
     throw new Error(data?.message ?? `Task request failed (${result.status}).`);

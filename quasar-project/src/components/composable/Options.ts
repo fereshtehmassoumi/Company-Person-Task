@@ -59,43 +59,43 @@ export const degreeOptions = [
 ];
 
 export const departmentOptions = [
- "IT",
-"Software Development",
-"Human Resources",
-"Finance",
-"Marketing",
-"Sales",
-"Customer Service",
-"Administration",
-"Engineering",
-"Research and Development",
-"Production",
-"Logistics",
-"Quality Assurance",
-"Management",
-"Other",
+  "IT",
+  "Software Development",
+  "Human Resources",
+  "Finance",
+  "Marketing",
+  "Sales",
+  "Customer Service",
+  "Administration",
+  "Engineering",
+  "Research and Development",
+  "Production",
+  "Logistics",
+  "Quality Assurance",
+  "Management",
+  "Other",
 ];
 export const industryOptions = [
-"Automotive Industry",
-"Information Technology",
-"Software Development",
-"Production and Manufacturing",
-"Mechanical Engineering",
-"Construction",
-"Healthcare",
-"Education",
-"Finance and Banking",
-"Insurance",
-"Logistics and Transportation",
-"Retail and Wholesale",
-"Energy Supply",
-"Telecommunications",
-"Media and Entertainment",
-"Food Industry",
-"Real Estate",
-"Consulting",
-"Agriculture",
-"Other",
+  "Automotive Industry",
+  "Information Technology",
+  "Software Development",
+  "Production and Manufacturing",
+  "Mechanical Engineering",
+  "Construction",
+  "Healthcare",
+  "Education",
+  "Finance and Banking",
+  "Insurance",
+  "Logistics and Transportation",
+  "Retail and Wholesale",
+  "Energy Supply",
+  "Telecommunications",
+  "Media and Entertainment",
+  "Food Industry",
+  "Real Estate",
+  "Consulting",
+  "Agriculture",
+  "Other",
 ];
 // export async  function personOptions(){
 //   try{
@@ -112,10 +112,9 @@ export const industryOptions = [
 
 // }
 import type { Company } from "@/application/models/Company";
-import { getallcompanies } from "@/services/companyServies";
-export async function getCompaniesoptions():Promise<Company[]>{
-return getallcompanies();
-
+import { getallcompanies } from "@/services/companyServie";
+export async function getCompaniesoptions(): Promise<Company[]> {
+  return getallcompanies();
 }
 export function filterOptions(
   val: string,

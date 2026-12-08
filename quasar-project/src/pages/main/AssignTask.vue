@@ -3,13 +3,13 @@
     <div class="justify-center">
       <div class="column justify-center items-center q-my-md">
         <div class="text-h6">
-          <q-icon
-            name="admin_panel_settings"
-            color="blue"
-            size="35px"
-          />Managment
+          <q-icon name="admin_panel_settings" color="blue" size="35px" />{{
+            t("task.Task management")
+          }}
         </div>
-        <div class="text-body2 text-grey-7 q-mb-sm">task assighnment</div>
+        <div class="text-body2 text-grey-7 q-mb-sm">
+          {{ t("task.Assign tasks to employees") }}
+        </div>
       </div>
 
       <div class="row justify-center q-gutter-xl">
@@ -17,12 +17,14 @@
           <div class="bg-grey-8 justify-center">
             <div class="row justify-center q-gutter-md">
               <q-icon name="task_alt" size="30px" />
-              <div class="text-h5 text-center q-mt-md">Tasks</div>
+              <div class="text-h5 text-center q-mt-md">
+                {{ t("task.Tasks") }}
+              </div>
               <q-icon name="filter_list" size="24px" class="cursor-pointer">
                 <q-menu class="bg-white">
                   <q-list>
                     <q-item
-                      v-for="option in ['Assign', 'Not Assighn', 'All']"
+                      v-for="option in ['Assign', 'Not Assign', 'All']"
                       :key="option"
                       clickable
                       dense
@@ -67,13 +69,13 @@
                   <div class="text-h7">{{ task.taskName }}</div>
                   <q-badge
                     :color="
-                      task.periority === 'High'
+                      task.priority === 'High'
                         ? 'positive'
-                        : task.periority === 'Middle'
+                        : task.priority === 'Middle'
                           ? 'warning'
                           : 'negative'
                     "
-                    :label="task.periority"
+                    :label="task.priority"
                   />
                 </div>
               </q-card-section>
@@ -98,37 +100,36 @@
                 </div>
               </q-card-section>
               <q-card-actions align="between" class="q-mt-auto">
-                  <btn-model
-                    icon="edit"
-                    shape="round"
-                    flat
-                    color="blue"
-                    @click="editTask(task)"
-                  />
-                  <btn-model
-                    icon="delete"
-                    shape="round"
-                    flat
-                    color="red"
-                    @click="removeTask(task)"
-                  />
-                
+                <btn-model
+                  icon="edit"
+                  shape="round"
+                  flat
+                  color="blue"
+                  @click="editTask(task)"
+                />
+                <btn-model
+                  icon="delete"
+                  shape="round"
+                  flat
+                  color="red"
+                  @click="removeTask(task)"
+                />
               </q-card-actions>
             </q-card>
           </div>
         </q-card>
         <div class="row justify-center items-start">
-      <btn-model
-        label="RESPONSIBLE"
-        icon="east"
-        color="teal"
-        :disable="isAssigning"
-        @click="assign"
-      />
-    </div>
+          <btn-model
+            label="RESPONSIBLE"
+            icon="east"
+            color="teal"
+            :disable="isAssigning"
+            @click="assign"
+          />
+        </div>
         <q-card class="" style="width: 100%; max-width: 750px">
           <div class="justify-center bg-grey-8">
-            <div class="row justify-center q-gutter-md no-warp">
+            <div class="row justify-center q-gutter-md no-wrap">
               <q-icon name="person" size="30px"></q-icon>
               <div class="text-h5 text-center q-mt-md">Person</div>
             </div>
@@ -177,7 +178,7 @@
       </div>
     </div>
 
-    <DrawerModel v-model="righDrawerShow">
+    <DrawerModel v-model="rightDrawerShow">
       <q-card class="edit-task-card">
         <q-card-section class="bg-red-2 text-center q-py-md">
           <div class="text-h6 text-weight-bold text-grey-9">
@@ -206,7 +207,7 @@
           />
           <div class="row justify-between q-gutter-md">
             <q-select
-              v-model="selectTaskEdit.periority"
+              v-model="selectTaskEdit.priority"
               :options="['High', 'Middle', 'Low']"
               label="Priority"
               standard
@@ -247,7 +248,7 @@
             label="Cancel"
             color="blue"
             icon="close"
-            @click="righDrawerShow = false"
+            @click="rightDrawerShow = false"
           />
           <BtnModel
             label="Save"
@@ -285,12 +286,13 @@ import SelectModel from "@/components/SelectModel.vue";
 import DrawerModel from "@/components/DrawerModel.vue";
 import { assignTasks, deleteTask, updateTask } from "@/services/taskService";
 import type { Task } from "@/application/models/Task";
-
+import { useI18n } from "vue-i18n";
+const { t } = useI18n({ useScope: "global" });
 const personTaskStore = usePersonTaskStore();
 const taskOption = ref("All");
 const selectedTaskIds = ref<string[]>([]);
 const selectedPersonId = ref<string | null>(null);
-const righDrawerShow = ref(false);
+const rightDrawerShow = ref(false);
 const showDeleteTaskDialog = ref(false);
 const showTaskError = ref(false);
 const taskError = ref("");
@@ -302,7 +304,7 @@ const selectTaskEdit = ref<Task>({
   taskName: "",
   startTime: "",
   executeDuration: "",
-  periority: "",
+  priority: "",
   detail: "",
   assigned: false,
   responsibleId: null,
@@ -336,7 +338,7 @@ function editTask(task: Task) {
     ...task,
     startTime: task.startTime ?? "",
     executeDuration: task.executeDuration ?? "",
-    periority: task.periority ?? "",
+    priority: task.priority ?? "",
     detail: task.detail ?? "",
     responsibleId: task.responsibleId ?? null,
     status:
@@ -347,7 +349,7 @@ function editTask(task: Task) {
           : "Not Started",
   };
   filteredPerson.value = [...allPersonOptions.value];
-  righDrawerShow.value = true;
+  rightDrawerShow.value = true;
 }
 
 function reportTaskError(error: unknown) {
@@ -362,7 +364,7 @@ async function saveTaskEdit() {
   isSavingTask.value = true;
   try {
     await updateTask(selectTaskEdit.value);
-    righDrawerShow.value = false;
+    rightDrawerShow.value = false;
     await personTaskStore.fetchtasks();
   } catch (error) {
     reportTaskError(error);
@@ -418,7 +420,7 @@ const filteredTasks = computed(() => {
   if (taskOption.value === "Assign") {
     return personTaskStore.tasks.filter((task) => task.assigned === true);
   }
-  if (taskOption.value === "Not Assighn") {
+  if (taskOption.value === "Not Assign") {
     return personTaskStore.tasks.filter((task) => task.assigned !== true);
   }
   return personTaskStore.tasks;

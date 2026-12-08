@@ -3,10 +3,10 @@ export interface Task {
   taskName: string;
   startTime: string;
   executeDuration: string;
-  periority: string;
+  priority: string;
   detail: string;
-  selected?:boolean;
-  assigned:boolean;
-responsibleId:string|null; 
-  status:'Not Started'|'In Process'|'Finish';
+  selected?: boolean;
+  assigned: boolean;
+  responsibleId: string | null;
+  status: "Not Started" | "In Process" | "Finish";
 }

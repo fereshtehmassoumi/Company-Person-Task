@@ -15,6 +15,13 @@ export default defineBoot(async ({ router }) => {
       responseMode: "query",
       checkLoginIframe: false,
     });
+    router.beforeEach((to) => {
+  const roles = to.meta.roles as string[] | undefined;
+  if (!roles?.length) return true;
+
+  return keycloak.authenticated === true &&
+    roles.some((role) => keycloak.hasRealmRole(role));
+});
     const restoredPath = window.location.hash.slice(1);
 
     if (

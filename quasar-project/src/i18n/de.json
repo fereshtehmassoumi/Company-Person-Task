@@ -36,7 +36,7 @@
   "company": {
     "Company information": "die information von Firma",
     "Contact": "Kontakt",
-    "Employee":"Mitarbeiter"
+    "Employee": "Mitarbeiter"
   },
 
   "actions": {
@@ -47,7 +47,7 @@
     "search": "Suchen",
     "create": "Erstellen",
     "menu": "Menü",
-    "New employee": "Neue Mitarbeiter",
+    "New employee": "Neue Beschäftiger",
     "New visitor": "Neue Besucher",
     "Employee": "Mitarbeiter",
     "Visitor": "Besucher",
@@ -61,7 +61,7 @@
     "Edit": "Bearbeiten",
     "Delete": "Löschen",
     "Cancel": "Stöniren",
-    "Confrim": "Bestätigen",
+    "Confirm": "Bestätigen",
     "Yes": "Ja",
     "No": "Nein",
     "show all fields": "Alle Felder Anzeigen",
@@ -73,18 +73,34 @@
     "View": "Ansicht",
     "Download company list": "Companylist herunterladen",
     "Create new company": "Neue Company Erstellen",
-    "Create more":"Weiter erstellen",
-    "Company name":"Firam name",
-    "Company":"Firma",
-    "Company edit":"Firma bearbeiten",
-    "Discard changes":"Änderungen verwerfen",
-    "Your changes will be lost if you close the drawer without saving":"Ihre Änderungen gehen verloren, wenn Sie das drawer schließen, ohne es zu speichern."
+    "Create more": "Weiter erstellen",
+    "Company name": "Firam name",
+    "Company": "Firma",
+    "Company edit": "Firma bearbeiten",
+    "Discard changes": "Änderungen verwerfen",
+    "Your changes will be lost if you close the drawer without saving": "Ihre Änderungen gehen verloren, wenn Sie das drawer schließen, ohne es zu speichern.",
+    "New task": "Neue Afgabe",
+    "Show companies": "Firmen Ziegen",
+    "Show employees": "Bäschäftiger Zigen",
+    "Total nummber of tasks: ":"Gesamtzahl der Aufgaben: ",
+    "Nummber of assigned tasks: ":"Anzahl der Zugeweisen Aufgaben: ",
+    "Nummber of not assigned tasks: ":"Anzahl der nict Zugeweisen Aufgaben: ",
+     "Task report":"Aufgabendetails",
+    "Company report":"Firmendetails",
+    "Employee report":"Beschäftigerdetails"
   },
   "personTable": {
     "position": "Position",
     "phone": "Telefon",
     "street": "Straße",
     "currentRows": "Aktuelle Zeilen: {start} bis {end}"
+  },
+  "task": {
+    "Task form": "Aufgabeformular",
+    "Tasks": "Aufgaben",
+    "Enter task details": "Aufgabendetails eingeben",
+    "Task management": "Aufgabenverwaltung",
+    "Assign tasks to employees": "Aufgaben Mitarbeitenden zuweisen"
   },
   "nav": {
     "home": "Startseite",

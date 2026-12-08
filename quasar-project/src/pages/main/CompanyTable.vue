@@ -19,7 +19,7 @@
           class="bg-green-1 text-green-9"
           padding="10px 24px"
           color="green-7"
-          @click="creatCompanyDrawer = true"
+          @click="createCompanyDrawer = true"
         >
           <q-icon
             name="add"
@@ -77,6 +77,7 @@
         :rows="rows"
         :columns="columns"
         row-key="id"
+        :filter="filter"
         :visible-columns="visibleColumns"
         :loading="loading"
         hide-bottom
@@ -146,16 +147,15 @@
           <div class="text-body2">
             {{
               t("personTable.currentRows", {
-                start: pagination.page,
-                end: pagination.page + 10 - 1,
+                start: (pagination.page - 1) * pagination.rowsPerPage + 1,
+                end: Math.min(
+                  pagination.page * pagination.rowsPerPage,
+                  companyTable?.filteredSortedRows.length ?? rows.length,
+                ),
               })
-            }} {{ "of" }}
+            }}{{ " of" }}
           </div>
-          <q-badge
-            :label="companyTable?.filteredSortedRows.length ?? rows.length"
-            color="black"
-            rounded
-          />
+          <q-badge :label="rows.length" color="black" rounded />
         </div>
       </div>
       <!-- class="companyTable"CSS-Klasse
@@ -169,7 +169,7 @@
       loading="loading"Zeigt Ladezustand. 
       hide-bottom Blendet dieFußliste Tabelle aus. -->
     </div>
-    <DrawerModel v-model="creatCompanyDrawer" expandable>
+    <DrawerModel v-model="createCompanyDrawer" expandable>
       <div class="column q-pa-md full-height">
         <div class="row justify-between"></div>
         <div class="text-h5 text-center">
@@ -222,7 +222,7 @@
                     <SelectModel
                       icon="category"
                       v-model="companyIndustry"
-                      outliened
+                      outliend
                       :label="t('person.industry')"
                       :options="industryOption"
                       use-input
@@ -362,7 +362,7 @@
           <div v-if="activeDrawerTab === 'filter'"></div>
         </div>
         <div class="col-auto">
-          <div class="row justiify-center q-gutter-lg">
+          <div class="row justify-center q-gutter-lg">
             <BtnModel
               :label="t('actions.Reset view')"
               icon="refresh"
@@ -405,7 +405,7 @@
                   <q-tooltip
                     anchor="bottom middle"
                     self="top middle"
-                    :ofsset="[0, 8]"
+                    :offset="[0, 8]"
                   >
                     Edit Company
                   </q-tooltip>
@@ -463,7 +463,7 @@
               header-class="text-weight-medium"
               @show="employeeList"
             >
-              <q-list v-if="selectedCompany?.employees?.length" seperator>
+              <q-list v-if="selectedCompany?.employees?.length" separator>
                 <q-item
                   v-for="person in selectedCompany.employees"
                   :key="person.id"
@@ -543,9 +543,14 @@
               @filter="filterIndustry"
             />
             <InputModel
-              v-model="editSelectedCompany.email"
+              :model-value="editSelectedCompany.email ?? ''"
+              @update:model-value="
+                (value) => {
+                  if (editSelectedCompany) editSelectedCompany.email = value;
+                }
+              "
               icon="o_email"
-              label="Email"
+              :label="t('person.email')"
               variant="standard"
             />
             <div class="row q-gutter-md">
@@ -581,7 +586,7 @@
               header-class="text-weight-medium"
               @show="employeeList"
             >
-              <q-list v-if="selectedCompany?.employees?.length" seperator>
+              <q-list v-if="selectedCompany?.employees?.length" separator>
                 <q-item>
                   <InputModel
                     v-model="employeeSearch"
@@ -655,7 +660,7 @@
     </DrawerModel>
     <Dialog
       v-model="deleteCompanyDialog"
-      :dialogtitle="t('actions.Confrim')"
+      :dialogtitle="t('actions.Confirm')"
       :dialogmessage="t('actions.Are you sure you want to delete the Company?')"
       :show-yes-no="true"
       :show-o-k="false"
@@ -663,12 +668,15 @@
       @yes="removecompany"
     />
     <Dialog
-      v-model="cancleCompanyDialog"
+      v-model="cancelCompanyDialog"
       :dialogtitle="t('actions.Discard changes')"
       :dialogmessage="
-        t('Your changes will be lost if you close the document without saving')
+        t('Your changes will be lost if you close the drawer without saving')
       "
-      :show-o-k="true"
+      :show-o-k="false"
+      :show-yes-no="true"
+      @yes="cancelEdit"
+      @no="cancelCompanyDialog = false"
     />
   </q-page>
 </template>
@@ -685,18 +693,16 @@ import {
   getCompanyById,
   getcompanyPerPerson,
   updateCompanyDB,
-} from "@/services/companyServies";
+} from "@/services/companyServie";
 import InputModel from "@/components/InputModel.vue";
 import SelectModel from "@/components/SelectModel.vue";
 import { useOption } from "@/components/composable/useOption";
-import { addCompanyDB, deletecompanyDB } from "@/services/companyServies";
-import PersonForm from "./PersonForm.vue";
+import { addCompanyDB, deletecompanyDB } from "@/services/companyServie";
 import Dialog from "@/components/Dialog.vue";
-import { A } from "vue-router/dist/index-D2jnW06w.js";
 const filter = ref("");
 const myFilter = ref("");
 const { t } = useI18n({ useScope: "global" });
-const creatCompanyDrawer = ref(false);
+const createCompanyDrawer = ref(false);
 const openFilterDrawer = ref(false);
 const editCompanyDrawer = ref(false);
 const showCompanyDrawer = ref(false);
@@ -716,7 +722,7 @@ const informationSection = ref<HTMLElement | null>(null);
 const contactSection = ref<HTMLElement | null>(null);
 const employeeSection = ref<HTMLElement | null>(null);
 const deleteCompanyDialog = ref(false);
-const cancleCompanyDialog = ref(false);
+const cancelCompanyDialog = ref(false);
 const saveCompanyDialog = ref(false);
 //const rows = ref<Company[]>([]);
 const columns = computed(() => [
@@ -924,8 +930,9 @@ async function savecompany() {
     companyWebsite.value = "";
     companyCountry.value = "";
     companyCity.value = "";
+  } else {
+    createCompanyDrawer.value = false;
   }
-  creatCompanyDrawer.value = false;
 }
 function scrollToCompanySection(section: HTMLElement | null) {
   section?.scrollIntoView({ behavior: "smooth", block: "nearest" });
@@ -979,7 +986,7 @@ function changeTest() {
     (key) => (draft[key] ?? "") !== (original[key] ?? ""),
   );
   if (hasChange) {
-    cancleCompanyDialog.value = true;
+    cancelCompanyDialog.value = true;
   } else {
     cancelEdit();
   }

@@ -4,8 +4,8 @@
     class="col"
     bg-color="white"
 filled
-    :outlined="varient === 'outlined'"
-    :standard="varient === 'standard'"
+    :outlined="variant === 'outlined'"
+    :standard="variant === 'standard'"
     rounded
     :label="label"
     :options="checkoption"
@@ -25,7 +25,7 @@ filled
       <q-item
         v-if="scope.opt.isCreateOption === true"
         clickable
-        @click.stop="handelcreate"
+        @click.stop="handelCreate"
       >
         <q-item-section>
           <q-item-label>
@@ -65,7 +65,7 @@ const props = withDefaults(
     useInput?: boolean;
     inputDebounce?: number;
     disable?: boolean;
-    varient?: "outlined" | "standard";
+    variant?: "outlined" | "standard";
     showButton?: boolean;
   }>(),
   {
@@ -93,15 +93,10 @@ const emit = defineEmits<{
   create: [];
 }>();
 
-// function handleFilter(val: string, update: (callback: () => void) => void) {
-//   update(() => {
-//     emit("filter", val, () => {});
-//   });
-// }
 function handleFilter(val: string, update: (callback: () => void) => void) {
   emit("filter", val, update);
 }
-function handelcreate() {
+function handelCreate() {
   emit("create");
 }
 </script>

@@ -142,8 +142,11 @@
           <div class="text-body2">
             {{
               t("personTable.currentRows", {
-                start: pagination.page,
-                end: pagination.page + 10 - 1,
+                start: (pagination.page - 1) * pagination.rowsPerPage + 1,
+                end: Math.min(
+                  pagination.page * pagination.rowsPerPage,
+                  personTable?.filteredSortedRows.length ?? rows.length,
+                ),
               })
             }}
           </div>
@@ -306,7 +309,7 @@
               <q-tooltip
                 anchor="bottom middle"
                 self="top middle"
-                :ofsset="[0, 8]"
+                :offset="[0, 8]"
               >
                 Edit person
               </q-tooltip>
@@ -505,7 +508,7 @@
     </DrawerModel>
     <Dialog
       v-model="deletePersonDialog"
-      :dialogtitle="t('actions.Confrim')"
+      :dialogtitle="t('actions.Confirm')"
       :dialogmessage="t('actions.Are you sure you want to delete this person?')"
       show-yes-no
       :show-o-k="false"
@@ -535,7 +538,7 @@ import {
   getallcompanies,
   getcompanyPerPerson,
   getCompanyById,
-} from "@/services/companyServies";
+} from "@/services/companyServie";
 import { computed, nextTick, onMounted, ref } from "vue";
 import { useList } from "@/components/composable/useList";
 import { useOption } from "@/components/composable/useOption";
@@ -550,7 +553,7 @@ import {
   getCityOptions,
   filterOptions,
   industryOptions,
-} from "@/css/data/Options";
+} from "@/components/composable/Options";
 const { t } = useI18n({ useScope: "global" });
 const selectedPerson = ref<Person | null>(null);
 const myFilter = ref("");

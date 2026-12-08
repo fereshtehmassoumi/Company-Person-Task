@@ -267,7 +267,7 @@ async function createKeycloakUser({ firstName, lastName, email, password }) {
 //   }
 // });
 // getcompany by name , preventing duplicated name
-app.get("/api/Company/all", async (req, res) => {
+app.get("/api/Company/all",verifyToken, requireAdmin, async (req, res) => {
   const session = driver.session({
     database: process.env.NEO4J_DATABASE,
   });
@@ -302,7 +302,7 @@ app.get("/api/Company/all", async (req, res) => {
     await session.close();
   }
 });
-app.get("/api/Task/all", async (req, res) => {
+app.get("/api/Task/all",verifyToken, requireAdmin, async (req, res) => {
   const session = driver.session({
     database: process.env.NEO4J_DATABASE,
   });
@@ -337,7 +337,7 @@ app.get("/api/Task/all", async (req, res) => {
     await session.close();
   }
 });
-app.get("/api/Person/all", async (req, res) => {
+app.get("/api/Person/all",verifyToken, requireAdmin, async (req, res) => {
   const session = driver.session({
     database: process.env.NEO4J_DATABASE,
   });
@@ -372,7 +372,7 @@ app.get("/api/Person/all", async (req, res) => {
     await session.close();
   }
 });
-app.post("/api/Company/add", async (req, res) => {
+app.post("/api/Company/add",verifyToken, requireAdmin, async (req, res) => {
   const session = driver.session({ database: process.env.NEO4J_DATABASE });
   try {
     const { companyName, industry, email, phone, city, country, website } =
@@ -410,7 +410,7 @@ app.post("/api/Company/add", async (req, res) => {
   }
 });
 //Add new Person
-app.post("/api/Person/add", async (req, res) => {
+app.post("/api/Person/add",verifyToken, requireAdmin, async (req, res) => {
   const {
     firstName,
     lastName,
@@ -498,7 +498,7 @@ RETURN p
   }
 });
 //Add new task
-app.post("/api/Task/add", async (req, res) => {
+app.post("/api/Task/add",verifyToken, requireAdmin, async (req, res) => {
   const {
     taskName,
     startTime,
@@ -571,7 +571,7 @@ RETURN t
   }
 });
 //show the list of the Employees in every Company
-app.get("/api/Company/PersonPerCompany", async (req, res) => {
+app.get("/api/Company/PersonPerCompany",verifyToken, requireAdmin, async (req, res) => {
   const session = driver.session({ database: process.env.NEO4J_DATABASE });
   try {
     const response = await session.run(`MATCH (c:Company)
@@ -602,7 +602,7 @@ app.get("/api/Company/PersonPerCompany", async (req, res) => {
     await session.close();
   }
 });
-app.get("/api/Company/:id", async (req, res) => {
+app.get("/api/Company/:id",verifyToken, requireAdmin, async (req, res) => {
   const { id } = req.params;
   const session = driver.session({ database: process.env.NEO4J_DATABASE });
   try {
@@ -635,7 +635,7 @@ app.get("/api/Company/:id", async (req, res) => {
     await session.close();
   }
 });
-app.get("/api/Person/:id", async (req, res) => {
+app.get("/api/Person/:id",verifyToken, requireAdmin, async (req, res) => {
   const { id } = req.params;
   const session = driver.session({ database: process.env.NEO4J_DATABASE });
   try {
@@ -661,7 +661,7 @@ app.get("/api/Person/:id", async (req, res) => {
   }
 });
 //Delete a person und realationship
-app.post("/api/Person/delete/:id", async (req, res) => {
+app.post("/api/Person/delete/:id",verifyToken, requireAdmin, async (req, res) => {
   const { id } = req.params;
   const session = driver.session({ database: process.env.NEO4J_DATABASE });
   try {
@@ -694,7 +694,7 @@ app.post("/api/Person/delete/:id", async (req, res) => {
   }
 });
 //update person Information und aktualiziert die verbindung
-app.post("/api/Person/:personId/:oldCompanyId", async (req, res) => {
+app.post("/api/Person/:personId/:oldCompanyId",verifyToken, requireAdmin, async (req, res) => {
   const { personId, oldCompanyId } = req.params;
   const {
     companyId,
@@ -776,7 +776,7 @@ app.post("/api/Person/:personId/:oldCompanyId", async (req, res) => {
   }
 });
 //update Company Information
-app.post("/api/Company/update/:id", async (req, res) => {
+app.post("/api/Company/update/:id",verifyToken, requireAdmin, async (req, res) => {
   const { id } = req.params;
   const { companyName, industry, email, phone, country, city, website } =
     req.body;
@@ -833,7 +833,7 @@ app.post("/api/Company/update/:id", async (req, res) => {
     await session.close();
   }
 });
-app.post("/api/Task/assign", async (req, res) => {
+app.post("/api/Task/assign",verifyToken, requireAdmin, async (req, res) => {
   const { personId, taskIds } = req.body ?? {};
   if (
     typeof personId !== "string" ||

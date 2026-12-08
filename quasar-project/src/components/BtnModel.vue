@@ -9,7 +9,7 @@
     :disable="disable"
     :to="to"
     v-close-popup="Vclosepopup"
-    :padding="pading"
+    :pading="pading"
     @click="$emit('click')"
     ><slot />
 

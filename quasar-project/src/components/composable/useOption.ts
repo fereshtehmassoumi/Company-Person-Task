@@ -6,14 +6,14 @@ import {
   departmentOptions,
   filterOptions,
   industryOptions,
-} from "@/css/data/Options";
+} from "@/components/composable/Options";
 import { Company } from "@/application/models/Company";
-import { getallcompanies } from "@/services/companyServies";
+import { getallcompanies } from "@/services/companyServie";
 
 export function useOption() {
   const country = ref("");
   const city = ref("");
-  const company = ref<string |null>(null);
+  const company = ref<string | null>(null);
   const filteredCountries = ref([...countryOptions]);
   const cityOptions = computed(() => getCityOptions(country.value));
   function filterCountry(val: string, update: (callback: () => void) => void) {
@@ -86,6 +86,6 @@ export function useOption() {
     filterDepartment,
     filteredIndustry,
     filterIndustry,
-    companyOptions
+    companyOptions,
   };
 }

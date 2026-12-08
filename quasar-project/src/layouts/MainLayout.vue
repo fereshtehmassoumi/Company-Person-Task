@@ -32,7 +32,7 @@
                 "
                 dense
                 flat
-                size ="20px"
+                size="20px"
                 color="white"
               >
                 <q-menu>
@@ -128,7 +128,7 @@ import de from "quasar/lang/de";
 const firstName = keycloak.tokenParsed?.given_name;
 const lastName = keycloak.tokenParsed?.family_name;
 const userName = keycloak.tokenParsed?.email;
-const avatarName = `${firstName.charAt(0) ?? ""}${lastName.charAt(0) ?? ""}`;
+const avatarName = `${firstName.charAt(0) ?? ""}${lastName.charAt(0) ?? ""}` || "!!";
 
 const $q = useQuasar();
 const languageSearch = ref("");
@@ -143,7 +143,7 @@ const drawerwidth = ref(60);
 const route = useRoute();
 const currentPage = computed(() => {
   const pages: Record<string, { title: string; icon: string }> = {
-    "/IndexPage": {
+    "/index": {
       title: t("nav.home"),
       icon: "home",
     },
@@ -167,8 +167,8 @@ const currentPage = computed(() => {
 
   return (
     pages[route.path] || {
-      title: t("nav.dashboard"),
-      icon: "dashboard",
+      title: "Home",
+      icon: "home",
     }
   );
 });
@@ -178,7 +178,7 @@ const linksList = computed<EssentialLinkProps[]>(() => [
     label: t("nav.home"),
     caption: t("nav.homeCaption"),
     icon: "home",
-    link: "/PersonForm",
+    link: "/",
   },
   {
     label: t("nav.personForm"),

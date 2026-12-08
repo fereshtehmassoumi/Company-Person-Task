@@ -6,9 +6,10 @@ const routes = [
     children: [
       {
         path: "",
-        component: () => import("../pages/main/PersonForm.vue"),
+        component: () => import("../pages/main/Home.vue"),
         meta: { roles: ["Admin"] },
       },
+
       {
         path: "PersonForm",
         component: () => import("../pages/main/PersonForm.vue"),
@@ -35,19 +36,16 @@ const routes = [
         component: () => import("../pages/main/CompanyTable.vue"),
         meta: { roles: ["Admin"] },
       },
-      {
-        path: "IndexPage",
-        redirect: "/AssignTask",
-      },
+
           {
         path: "AssignTask",
         component: () => import("../pages/main/AssignTask.vue"),
         meta: { roles: ["Admin"] },
       },
       {
-        path: "PersonDashbord",
-        component: () => import("../pages/main/PersonDashboard.vue"),
-        meta: { roles: ["User"] },
+        path: "Home",
+        component: () => import("../pages/main/Home.vue"),
+        meta: { roles: ["Admin"] },
       },
     ],
   },

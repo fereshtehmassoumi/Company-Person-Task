@@ -17,13 +17,13 @@
           icon="person_add"
           :done="step > 1"
         >
-          <div class="row justify-center ">
+          <div class="row justify-center">
             <q-card
               class="justify-center q-pa-md bg-grey-3"
               style="width: 100%; max-width: 500px"
             >
-              <q-form @submit.prevent="submitForm" v-if="!isEditing">
-                <div class="column justify-center items-center ">
+              <q-form @submit="testVerify" v-if="!isEditing">
+                <div class="column justify-center items-center">
                   <div class="text-h6">
                     <q-icon name="person" color="teal" size="25px" />
                     {{ t("person.personalInformation") }}
@@ -32,7 +32,7 @@
                     {{ t("person.enterInformation") }}
                   </div>
                 </div>
-                <div class="row justify-between q-gutter-md ">
+                <div class="row justify-between q-gutter-md">
                   <input-model
                     v-model="firstName"
                     :label="t('person.firstName')"
@@ -100,11 +100,11 @@
                     :label="t('actions.next')"
                     icon="chevron_right"
                     color="green"
-                    @click="testVerify"
+                    type="submit"
                   />
                 </div>
               </q-form>
-              <q-form v-else>
+              <q-form v-else @submit="testVerify">
                 <div class="column justify-center items-center">
                   <div class="text-h6">
                     <q-icon name="person" color="teal" size="25px" />
@@ -172,15 +172,14 @@
                     v-model="street"
                     variant="standard"
                     :label="t('person.street')"
-                    :rule-names="['required']"
                   />
                 </div>
-                <div class="row justify-end center">
+                <div class="row justify-end q-mt-md">
                   <btn-model
                     :label="t('actions.next')"
                     color="green"
                     icon="chevron_right"
-                    @click="testVerify"
+                    type="submit"
                   />
                 </div>
               </q-form>
@@ -193,7 +192,7 @@
           icon="work_history"
           :done="step > 2"
         >
-          <q-form @submit.prevent="testVerify" v-if="!isEditing">
+          <q-form @submit="testVerify" v-if="!isEditing">
             <div class="row justify-center">
               <q-card class="q-pa-md bg-grey-3" style="width: 580px">
                 <div class="row justify-center q-gutter-md">
@@ -206,7 +205,7 @@
                   <SelectModel
                     icon="school"
                     v-model="degree"
-                    outliened
+                    outliend
                     :label="t('person.degree')"
                     :options="degreeOptions"
                     use-input
@@ -223,7 +222,7 @@
                   />
                   <SelectModel
                     v-model="department"
-                    outliened
+                    outliend
                     :label="t('person.department')"
                     :options="departmentOptions"
                     use-input
@@ -236,6 +235,9 @@
                     icon="business"
                     :label="t('person.company')"
                     :options="filteredCompany"
+                    :rules="[
+                      (id: string) => !!id || 'Please select a Company.',
+                    ]"
                     option-label="companyName"
                     option-value="id"
                     show-button
@@ -251,19 +253,19 @@
                     icon="edit"
                     :label="t('actions.back')"
                     color="blue"
-                    @click="editting"
+                    @click="editing"
                   />
                   <btn-model
                     :label="t('actions.next')"
                     icon="chevron_right"
                     color="green"
-                    @click="testVerify"
+                    type="submit"
                   />
                 </div>
               </q-card>
             </div>
           </q-form>
-          <q-form @submit.prevent="testVerify" v-else>
+          <q-form @submit="testVerify" v-else>
             <div class="row justify-center">
               <q-card class="q-pa-md bg-grey-3">
                 <div class="row justify-center q-gutter-md">
@@ -305,13 +307,13 @@
                     icon="edit"
                     :label="t('actions.back')"
                     color="blue"
-                    @click="editting"
+                    @click="editing"
                   />
                   <btn-model
                     :label="t('actions.next')"
                     icon="chevron_right"
                     color="green"
-                    @click="testVerify"
+                    type="submit"
                   />
                 </div>
               </q-card>
@@ -324,9 +326,9 @@
           icon="factory"
           :done="step > 3"
         >
-          <q-form @submit.prevent="testVerify" v-if="!isEditing">
+          <q-form @submit="testVerify" v-if="!isEditing">
             <div class="row justify-center">
-              <q-card class="q-pa-md">
+              <q-card class="q-pa-md bg-grey-3">
                 <div class="row justify-center q-gutter-md">
                   <InputModel
                     v-model="companyName"
@@ -337,7 +339,7 @@
                   <SelectModel
                     icon="category"
                     v-model="companyIndustry"
-                    outliened
+                    outliend
                     :label="t('person.industry')"
                     :options="industryOption"
                     use-input
@@ -387,19 +389,19 @@
                     icon="edit"
                     :label="t('actions.back')"
                     color="blue"
-                    @click="editting"
+                    @click="editing"
                   />
                   <btn-model
                     :label="t('actions.next')"
                     icon="chevron_right"
                     color="green"
-                    @click="testVerify"
+                    type="submit"
                   />
                 </div>
               </q-card>
             </div>
           </q-form>
-          <q-form @submit.prevent="testVerify" v-else>
+          <q-form @submit="testVerify" v-else>
             <div class="row justify-center">
               <q-card class="q-pa-md">
                 <div class="row justify-center q-gutter-md">
@@ -469,13 +471,13 @@
                     icon="edit"
                     :label="t('actions.back')"
                     color="blue"
-                    @click="editting"
+                    @click="editing"
                   />
                   <btn-model
                     :label="t('actions.next')"
                     icon="chevron_right"
                     color="green"
-                    @click="testVerify"
+                    type="submit"
                   />
                 </div>
               </q-card>
@@ -574,7 +576,7 @@
                     icon="edit"
                     :label="t('actions.back')"
                     color="blue"
-                    @click="editting"
+                    @click="editing"
                   />
 
                   <btn-model
@@ -583,6 +585,13 @@
                     color="green"
                     @click="savePerson"
                   />
+                </div>
+                <div
+                  v-if="saveError"
+                  class="text-negative q-mt-sm"
+                  role="alert"
+                >
+                  {{ saveError }}
                 </div>
               </q-card>
             </div>
@@ -622,8 +631,8 @@ import {
   getCityOptions,
   filterOptions,
   industryOptions,
-} from "@/css/data/Options";
-import { getallcompanies, addCompanyDB } from "@/services/companyServies";
+} from "@/components/composable/Options";
+import { getallcompanies, addCompanyDB } from "@/services/companyServie";
 import { addPersonDB } from "@/services/personServies";
 const { t } = useI18n({ useScope: "global" });
 const step = ref(1);
@@ -696,19 +705,14 @@ function resetForm() {
 function backStep() {
   step.value--;
 }
-async function submitForm() {}
-async function editting() {
-  isEditing.value = true;
-  if (step.value === 4 && selectedCompany.value) {
-    companyName.value = selectedCompany.value.companyName ?? "";
-    companyIndustry.value = selectedCompany.value.industry ?? "";
-    companyCity.value = selectedCompany.value.city ?? "";
-    companyEmail.value = selectedCompany.value.email ?? "";
-    companyPhone.value = selectedCompany.value.phone ?? "";
-    companyCountry.value = selectedCompany.value.country ?? "";
-    await nextTick();
+function editing() {
+  if (step.value === 4) {
+    isEditing.value = false;
+    step.value = 2;
+    return;
   }
 
+  isEditing.value = true;
   backStep();
 }
 
@@ -773,13 +777,19 @@ async function testVerify() {
     }
   }
 }
-
+const saveError = ref("");
 async function savePerson() {
-  if (newPerson.value) {
-    const data = await addPersonDB(newPerson.value);
+  if (!newPerson.value) return;
+
+  saveError.value = "";
+  try {
+    await addPersonDB(newPerson.value);
     adddialog.value = true;
     resetForm();
     step.value = 1;
+  } catch (error) {
+    saveError.value = "Die Person konnte nicht gespeichert werden.";
+    console.error("Could not save person", error);
   }
 }
 
